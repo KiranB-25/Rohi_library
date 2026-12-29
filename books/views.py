@@ -74,7 +74,7 @@ def book_stats(request):
     available_books = Book.objects.filter(is_available=True).count()
     unavailable_books = Book.objects.filter(is_available=False).count()
     total_quantity = Book.objects.aggregate(
-        total = sum('quantity')
+        total = Sum('quantity')
         )['total'] or 0
 
     return Response({
